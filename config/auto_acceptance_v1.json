@@ -1,0 +1,59 @@
+{
+  "version": "validation-thresholds-v1",
+  "date": "2026-11-25",
+  "selection_split": "validation",
+  "test_used_for_selection": false,
+  "fit_calls": 0,
+  "retrieval": "none",
+  "generator_fingerprint": "3a6619f96b5ee0c5fa720a1211cda684268a48b2884c739ef5fd95e1f2f08281",
+  "model_sha256": "434e029cc8983ff40f306da0422273eb83506da551921bda07ae713d3f477541",
+  "validation_sha256": "25dcd2af019233519ceabecfacfd4a3852eabcb18868ff7f5586a4c0428c16bb",
+  "thresholds": {
+    "НГП": 0.9322971726262435,
+    "ОБС": 0.7275460911182746,
+    "НКТ": null
+  },
+  "selection_rule": "maximum empirical coverage subject to historical accuracy >= 0.80, separately by family",
+  "guards": [
+    "valid_same_family_exact_dimensions",
+    "no_novel_joint_combination",
+    "no_explicit_requirement_conflict",
+    "no_excluded_material"
+  ],
+  "validation_selection": {
+    "НГП": {
+      "threshold": 0.9322971726262435,
+      "accepted": 41,
+      "correct": 33,
+      "accuracy": 0.8048780487804879,
+      "coverage": 0.803921568627451,
+      "queries": 51,
+      "eligible_queries": 49,
+      "goal_80_accuracy_60_coverage": true
+    },
+    "ОБС": {
+      "threshold": 0.7275460911182746,
+      "accepted": 7,
+      "correct": 6,
+      "accuracy": 0.8571428571428571,
+      "coverage": 0.5,
+      "queries": 14,
+      "eligible_queries": 14,
+      "goal_80_accuracy_60_coverage": false
+    },
+    "НКТ": {
+      "threshold": null,
+      "accepted": 0,
+      "correct": 0,
+      "accuracy": null,
+      "coverage": 0,
+      "queries": 5,
+      "eligible_queries": 5,
+      "goal_80_accuracy_60_coverage": false
+    }
+  },
+  "meaning": "statistical automatic selection of first recommendation; not engineering approval",
+  "limitation": "Development validation used repeatedly; small family samples; no guaranteed future accuracy.",
+  "source_generator_fingerprint": "45270f5d3aa0d56cc7f8074f25d2873308c74eb81e6c138b12eafd09cfcd1bc9",
+  "packaging_note": "Same thresholds and guards; paths and unused/presentation code adapted for a standalone copy."
+}

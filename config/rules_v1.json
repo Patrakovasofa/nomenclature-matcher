@@ -1,0 +1,27 @@
+{
+  "version": "rules-v1",
+  "weights": {
+    "bm25": 1.0,
+    "observed_route": 3.0,
+    "same_method": 1.0,
+    "welded_to_seamless": 1.5,
+    "other_method_change": -0.5,
+    "same_attribute": 2.0,
+    "conflicting_attribute": -3.0,
+    "unknown_attribute": -0.5,
+    "standard_overlap": 1.0,
+    "steel_overlap": 2.0,
+    "steel_conflict": -3.0,
+    "excluded_steel": -6.0,
+    "condition_match": 1.0,
+    "condition_conflict": -2.0
+  },
+  "welded_to_seamless": {
+    "enabled": true,
+    "diameter_less_than_mm": 530,
+    "source": "Предметное пояснение пользователя в чате от 23.11.2026; правило предложения, не автоматического одобрения",
+    "reverse_transition_authorized": false
+  },
+  "bm25": {"k1": 1.2, "b": 0.75},
+  "automatic_acceptance_enabled": false
+}

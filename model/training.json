@@ -1,0 +1,28 @@
+{
+  "architecture": "historical_features_v1",
+  "config": {
+    "seed": 42,
+    "iterations": 600,
+    "depth": 5,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 5,
+    "thread_count": 4,
+    "weak_negative_weight": 0.2,
+    "max_negative_pairs": 15,
+    "crossfit_folds": 5,
+    "early_stopping_rounds": 60,
+    "candidate_policy": "observed_products_exact_family_size",
+    "automatic_acceptance_enabled": false
+  },
+  "fit_calls": 1,
+  "crossfit_model_fits": 0,
+  "features": 133,
+  "categorical_features": 15,
+  "train_pairs": 2066,
+  "validation_pairs": 446,
+  "train_positives": 245,
+  "best_iteration": 106,
+  "tree_count": 107,
+  "fit_seconds": 1.6483280002139509,
+  "test_read": false
+}

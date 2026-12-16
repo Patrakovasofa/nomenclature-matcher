@@ -1,0 +1,17 @@
+{
+  "version": "structured-v1",
+  "model_directory": "model",
+  "default_retrieval": "none",
+  "exact_context_minimum_requests": 2,
+  "retrieval_candidates_per_method": 12,
+  "novel_combinations_policy": "vacant_positions_5_to_20",
+  "source_scope": "train",
+  "automatic_acceptance_enabled": true,
+  "auto_acceptance_policy": "config/auto_acceptance_v1.json",
+  "engineering_rules": [],
+  "unconfirmed_domain_questions": [
+    "Directed nominal-size correspondences GOST/API require a documented source and application conditions.",
+    "Strength correspondences GOST/API are not inferred from similar code spelling.",
+    "Historical welded-to-seamless observations do not establish unconditional engineering equivalence."
+  ]
+}

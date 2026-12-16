@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Подбор замен МТР</title>
+  <link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Подбор замен МТР</h1>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section class="box">
+      <div class="tabs" role="tablist" aria-label="Способ ввода">
+        <button id="text-tab" class="tab active" role="tab" aria-selected="true">Одна позиция</button>
+        <button id="file-tab" class="tab" role="tab" aria-selected="false">Файл</button>
+      </div>
+      <div id="text-panel" role="tabpanel">
+        <label for="request">Наименование</label>
+        <textarea id="request" rows="3" maxlength="32767" placeholder="Например: Труба электросварная группа 4 114х6 К52 ТТТ-01.02.04-01"></textarea>
+        <button id="example" class="link">Подставить пример</button>
+      </div>
+      <div id="file-panel" role="tabpanel" hidden>
+        <label for="file">CSV или XLSX, до 20 МБ</label>
+        <input id="file" type="file" accept=".csv,.xlsx">
+        <p id="filename" class="hint" hidden></p>
+        <div id="file-settings" hidden>
+          <div id="xlsx-settings" class="row" hidden>
+            <div><label for="sheet">Лист</label><select id="sheet"></select></div>
+            <div><label for="header-row">Строка заголовка</label><input id="header-row" type="number" min="1" max="10000" value="1"></div>
+          </div>
+          <label for="column">Столбец с наименованием</label>
+          <select id="column"><option value="">Выберите столбец</option></select>
+          <p id="file-note" class="hint"></p>
+          <div id="preview" hidden>
+            <p class="hint">Предпросмотр · <span id="preview-count"></span></p>
+            <table class="table"><tbody id="preview-rows"></tbody></table>
+          </div>
+        </div>
+      </div>
+      <button id="run" class="primary" disabled>Найти замены</button>
+      <p id="progress" class="hint" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" hidden>
+      <div class="results-head">
+        <h2>Результаты</h2>
+        <div class="downloads">
+          <button class="secondary" data-download="results.xlsx">Скачать Excel</button>
+          <button class="secondary" data-download="results.csv">Скачать CSV</button>
+        </div>
+      </div>
+      <table class="table results">
+        <thead><tr><th>№</th><th>Позиция</th><th>Статус</th><th>Лучшие замены</th></tr></thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+      <div class="pager"><button id="previous" class="link">Назад</button><span id="page-info" class="hint"></span><button id="next" class="link">Далее</button></div>
+    </section>
+  </main>
+</body>
+</html>

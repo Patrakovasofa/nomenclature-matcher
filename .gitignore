@@ -1,0 +1,36 @@
+# Local Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Generated caches and bytecode
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials and editor settings
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+
+# Generated exports, build output and temporary files
+outputs/
+dist/
+build/
+*.egg-info/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Trained weights and model/train.json are intentionally tracked.

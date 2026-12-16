@@ -1,0 +1,8 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "catboost": "1.2.10",
+  "model_sha256": "434e029cc8983ff40f306da0422273eb83506da551921bda07ae713d3f477541",
+  "split_sha256": "a84cec46afd16dc216aa2387ebbedf7c9380ef24f47253cf5560169644d061fe",
+  "train_sha256": "806ffe8e8ad45e14c4b1d0a1dc8af0b7bb7e435e56e0b4a3027a3187a42aed2b",
+  "validation_sha256": "25dcd2af019233519ceabecfacfd4a3852eabcb18868ff7f5586a4c0428c16bb"
+}

@@ -1,0 +1,6 @@
+# Runtime integrity checks depend on exact file bytes.
+# Preserve existing line endings, including on clones with core.autocrlf=true.
+* -text
+
+# Store the ready-to-run CatBoost weights directly in Git as binary data.
+*.cbm binary

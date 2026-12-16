@@ -1,0 +1,9 @@
+{
+  "version": "recommendations-v1",
+  "minimum_support_requests": 3,
+  "association_weight": 2.0,
+  "exact_historical_request_bonus": 3.0,
+  "candidate_policy": "observed_products_exact_family_size",
+  "synthetic_products": false,
+  "automatic_acceptance_enabled": false
+}
