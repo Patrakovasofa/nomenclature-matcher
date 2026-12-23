@@ -12,7 +12,8 @@ def generator_fingerprint(root, config):
     root = Path(root)
     files = [*sorted((root/'pipe_matcher').glob('*.py')),
              root/config['model_directory']/'model.cbm', root/config['model_directory']/'train.json']
-    content = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    # Windows-style separators keep the fingerprint identical on every OS.
+    content = {'\\'.join(p.relative_to(root).parts): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     content['generator_configuration'] = {k: v for k, v in config.items()
         if k not in ('automatic_acceptance_enabled', 'auto_acceptance_policy')}
     return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()

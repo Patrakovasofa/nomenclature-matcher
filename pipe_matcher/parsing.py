@@ -4,6 +4,8 @@ from decimal import Decimal
 import re
 
 SIZE = re.compile(r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*[хx×*]\s*(\d+(?:[.,]\d+)?)", re.I)
+# «группа-диаметр-стенка-прочность»: 1-219-16-К48
+HYPHEN_SIZE = re.compile(r"(?<![\w.\-/])([1-4])-(\d{2,4}(?:\.\d+)?)-(\d{1,2}(?:\.\d+)?)-(?=[кk]\d{2,3}(?!\d))")
 HEAD = re.compile(r"(?<![а-яa-z])(?:труб[аы]\s+(?:электросварн\w*|бесшовн\w*|обсадн\w*|насосно-компрессорн\w*|нкт\w*|нкм\b|пш\b|ош\b|тип\s+\d)|насосно-компрессорные\s+трубы\b)", re.I)
 
 def normalize(text):
@@ -12,6 +14,7 @@ def normalize(text):
     text = re.sub(r'(?<=\d),(?=\d)', '.', text)
     text = re.sub(r'(?<=\d)\s*[хx×*]\s*(?=\d)', 'х', text)
     text = re.sub(r'(?<!\w)k(?=\d)', 'к', text)
+    text = HYPHEN_SIZE.sub(r'\1 \2х\3-', text)
     text = re.sub(r'\s+', ' ', text).strip(' ,;\"\'')
     return re.sub(r'\s+или$', '', text).strip(' ,;')
 

@@ -1,5 +1,6 @@
 """Structured candidate generation with one unchanged CatBoost v3 classifier."""
 from pathlib import Path
+import re
 
 from .attribute_mutations import append_to_vacant_tail
 from .attribute_profile import attribute_profile, corrected_requirement_comparison
@@ -11,6 +12,11 @@ from .mutation_experiment import MutationExperimentMatcher
 from .structured_reference import StructuredReference
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def echo_key(text):
+    """Comparison key that ignores formatting, to recognise the request itself."""
+    return re.sub(r'[^0-9a-zа-я.]', '', canonical_text(text)).strip('.')
 
 
 class StructuredMatcher:
@@ -82,6 +88,9 @@ class StructuredMatcher:
                 'requirements_comparison': corrected_requirement_comparison(prepared, e['text'])}
                 for e in entries])
         for e in score(list(additions.values())): base[canonical_text(e['text'])] = e
+        # The request itself is not a replacement: never offer it back.
+        echoes = {echo_key(text), echo_key(prepared)}
+        base = {k: e for k, e in base.items() if echo_key(e['text']) not in echoes}
         ranked = sorted(base.values(), key=lambda e: (-e['score'], canonical_text(e['text'])))
         novel = {canonical_text(e['text']): e for e in old_hypotheses
                  if canonical_text(e['text']) not in base}
@@ -90,6 +99,7 @@ class StructuredMatcher:
         for e in score(list(new_novel.values())):
             e['source'] = 'new_combination_hypothesis'
             novel[canonical_text(e['text'])] = e
+        novel = {k: e for k, e in novel.items() if echo_key(e['text']) not in echoes}
         hypotheses = sorted(novel.values(), key=lambda e: (-e['score'], canonical_text(e['text'])))
         displayed, withheld = append_to_vacant_tail(ranked, hypotheses)
         for e in displayed + withheld:
